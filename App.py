@@ -14,16 +14,16 @@ prompt = st.text_input("ছবিটি সম্পর্কে কোনো �
 if uploaded_file and prompt:
     if st.button("বিশ্লেষণ শুরু করুন"):
         image = Image.open(uploaded_file)
-        st.image(image, caption="আপলোড করা ছবি", use_column_width=True)
+        st.image(image, caption="আপলোড করা ছবি", use_container_width=True)
 
         with st.spinner("AI বিশ্লেষণ করছে..."):
             try:
                 response = client.models.generate_content(
-                    model=gemini-3.5-flash-lite,
+                    model="gemini-3.5-flash-lite",
                     contents=[image, prompt]
                 )
                 st.subheader("বিশ্লেষণ ফলাফল:")
                 st.write(response.text)
             except Exception as e:
                 st.error(f"সমস্যা হয়েছে: {e}")
-              
+                
